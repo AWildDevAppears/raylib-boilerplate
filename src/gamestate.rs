@@ -1,6 +1,7 @@
 /**
 * Copyright (c) AWildDevAppears
 */
+use raylib::{RaylibHandle, RaylibThread, drawing::RaylibDrawHandle};
 
 pub struct GameState {
     pub screen_width: i32,
@@ -16,4 +17,9 @@ impl GameState {
             game_name: "Boilerplate".to_string(),
         }
     }
+    pub fn preload(&mut self, _game: &mut RaylibHandle, _thread: &RaylibThread) {}
+
+    pub fn update(&mut self, _game: &mut RaylibHandle) {}
+
+    pub fn draw(&self, _draw: &mut RaylibDrawHandle) {}
 }

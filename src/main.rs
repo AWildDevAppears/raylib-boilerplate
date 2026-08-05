@@ -1,23 +1,27 @@
 /**
 * Copyright (c) AWildDevAppears
 */
-mod controllers;
+use raylib::{drawing::RaylibDraw, ffi::Color};
+
 mod gamestate;
-mod runtime;
 
 fn main() {
-    let mut state = runtime::setup();
+    let mut state = gamestate::GameState::new();
 
     let (mut game, thread) = raylib::init()
         .size(state.screen_width, state.screen_height)
         .title(state.game_name.as_str())
         .build();
 
-    runtime::preload(&mut state);
+    state.preload(&mut game, &thread);
 
     while !game.window_should_close() {
-        runtime::update(&mut state, &game);
+        state.update(&mut game);
 
-        runtime::draw(&mut state, &mut game, &thread);
+        let mut draw = game.begin_drawing(&thread);
+
+        draw.clear_background(Color::WHITE);
+
+        state.draw(&mut draw);
     }
 }
