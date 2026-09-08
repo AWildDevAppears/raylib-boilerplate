@@ -1,7 +1,5 @@
-/**
-* Copyright (c) AWildDevAppears
-*/
 use raylib::{RaylibHandle, RaylibThread, drawing::RaylibDrawHandle};
+use raylib_boilerplate::scenes::constants::SceneAction;
 
 pub struct GameState {
     pub screen_width: i32,
@@ -9,17 +7,25 @@ pub struct GameState {
     pub game_name: String,
 }
 
-impl GameState {
+pub struct StateMachine {
+    pub state: GameState,
+}
+
+impl StateMachine {
     pub fn new() -> Self {
         Self {
-            screen_width: 640,
-            screen_height: 640,
-            game_name: "Boilerplate".to_string(),
+            state: GameState {
+                screen_width: 640,
+                screen_height: 640,
+                game_name: "Boilerplate".to_string(),
+            },
         }
     }
     pub fn preload(&mut self, _game: &mut RaylibHandle, _thread: &RaylibThread) {}
 
-    pub fn update(&mut self, _game: &mut RaylibHandle) {}
+    pub fn update(&mut self, _game: &mut RaylibHandle) -> SceneAction {
+        SceneAction::None
+    }
 
     pub fn draw(&self, _draw: &mut RaylibDrawHandle) {}
 }

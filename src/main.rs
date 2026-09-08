@@ -1,16 +1,15 @@
-/**
-* Copyright (c) AWildDevAppears
-*/
 use raylib::{drawing::RaylibDraw, ffi::Color};
+
+use crate::gamestate::StateMachine;
 
 mod gamestate;
 
 fn main() {
-    let mut state = gamestate::GameState::new();
+    let mut state = StateMachine::new();
 
     let (mut game, thread) = raylib::init()
-        .size(state.screen_width, state.screen_height)
-        .title(state.game_name.as_str())
+        .size(state.state.screen_width, state.state.screen_height)
+        .title(state.state.game_name.as_str())
         .build();
 
     state.preload(&mut game, &thread);
